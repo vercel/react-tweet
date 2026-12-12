@@ -41,6 +41,10 @@
   justify-content: center;
   margin: 0 0.5rem;
 }
+.authorLink,
+.authorMeta {
+  min-height: 24px;
+}
 .authorLink {
   text-decoration: none;
   color: inherit;
