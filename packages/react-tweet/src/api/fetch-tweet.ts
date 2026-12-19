@@ -1,6 +1,7 @@
 import type { Tweet } from './types/index.js'
 
 const SYNDICATION_URL = 'https://cdn.syndication.twimg.com'
+const EMBED_ORIGIN = 'https://platform.twitter.com'
 
 export class TwitterApiError extends Error {
   status: number
@@ -28,6 +29,36 @@ function getToken(id: string) {
   return ((Number(id) / 1e15) * Math.PI)
     .toString(6 ** 2)
     .replace(/(0+|\.)/g, '')
+}
+
+/**
+ * Extra params the syndication API requires, derived from the tweet id.
+ */
+function getSignature(id: string) {
+  let seed = 9
+  for (const c of id) seed = Math.imul(seed ^ c.charCodeAt(0), 9 ** 9)
+  seed ^= seed >>> 9
+  const rand = () => {
+    let h = (seed += 0x6d2b79f5)
+    h = Math.imul(h ^ (h >>> 15), h | 1)
+    h ^= h + Math.imul(h ^ (h >>> 7), h | 61)
+    return ((h ^ (h >>> 14)) >>> 0) / 2 ** 32
+  }
+  const byte = () => Math.floor(rand() * 256)
+  const range = (lo: number, hi: number) =>
+    Number(((byte() * (hi - lo)) / 255 + lo).toFixed(2))
+
+  const params: Record<string, string> = {}
+  for (let i = 0; i < range(4, 10); i++) {
+    const name = rand().toString(36).slice(2, 8)
+    const digits =
+      String(Number(id) * byte())
+        .slice(-range(7, 15))
+        .split('e')[0] || '-1'
+    const reversed = [...digits].reverse().join('').replace(/0/g, '')
+    params[name] = (Number(reversed) * Math.PI).toString(36).replace('.', '8')
+  }
+  return params
 }
 
 /**
@@ -65,8 +96,14 @@ export async function fetchTweet(
     ].join(';')
   )
   url.searchParams.set('token', getToken(id))
+  for (const [name, value] of Object.entries(getSignature(id))) {
+    url.searchParams.set(name, value)
+  }
 
-  const res = await fetch(url.toString(), fetchOptions)
+  const headers = new Headers(fetchOptions?.headers)
+  if (!headers.has('origin')) headers.set('origin', EMBED_ORIGIN)
+
+  const res = await fetch(url.toString(), { ...fetchOptions, headers })
   const isJson = res.headers.get('content-type')?.includes('application/json')
   const data = isJson ? await res.json() : undefined
 
