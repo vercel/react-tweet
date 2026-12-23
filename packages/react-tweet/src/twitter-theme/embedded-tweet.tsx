@@ -5,6 +5,7 @@ import { TweetHeader } from './tweet-header.js'
 import { TweetInReplyTo } from './tweet-in-reply-to.js'
 import { TweetBody } from './tweet-body.js'
 import { TweetMedia } from './tweet-media.js'
+import { TweetCommunityNote } from './tweet-community-note.js'
 import { TweetInfo } from './tweet-info.js'
 import { TweetActions } from './tweet-actions.js'
 import { TweetReplies } from './tweet-replies.js'
@@ -29,6 +30,9 @@ export const EmbeddedTweet = ({ tweet: t, components }: Props) => {
         <TweetMedia tweet={tweet} components={components} />
       ) : null}
       {tweet.quoted_tweet && <QuotedTweet tweet={tweet.quoted_tweet} components={components} />}
+      {tweet.birdwatch_pivot && (
+        <TweetCommunityNote note={tweet.birdwatch_pivot} />
+      )}
       <TweetInfo tweet={tweet} />
       <TweetActions tweet={tweet} />
       <TweetReplies tweet={tweet} />

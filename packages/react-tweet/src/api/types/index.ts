@@ -1,3 +1,4 @@
+export * from './birdwatch.js'
 export * from './edit.js'
 export * from './entities.js'
 export * from './media.js'
