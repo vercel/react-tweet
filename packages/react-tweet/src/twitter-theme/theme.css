@@ -18,16 +18,6 @@
   --tweet-quoted-body-line-height: 1.25rem;
   --tweet-quoted-body-margin: 0.25rem 0 0.75rem 0;
 
-  /* Community Note */
-  --tweet-community-note-margin: 0.75rem 0 0;
-  --tweet-community-note-title-font-size: 0.875rem;
-  --tweet-community-note-title-font-weight: 700;
-  --tweet-community-note-title-line-height: 1.25rem;
-  --tweet-community-note-body-font-size: 0.9375rem;
-  --tweet-community-note-body-line-height: 1.25rem;
-  --tweet-community-note-footer-font-size: 0.8125rem;
-  --tweet-community-note-footer-line-height: 1rem;
-
   /* Info */
   --tweet-info-font-size: 0.9375rem;
   --tweet-info-line-height: 1.25rem;

@@ -1,10 +1,8 @@
-.root {
-  overflow: hidden;
-}
 .bordered {
+  margin-top: 0.75rem;
+  overflow: hidden;
   border: var(--tweet-border);
   border-radius: 12px;
-  margin: var(--tweet-community-note-margin);
 }
 .quoted {
   border-top: var(--tweet-border);
@@ -16,16 +14,16 @@
   padding: 0.75rem;
   color: inherit;
   text-decoration: none;
-  font-size: var(--tweet-community-note-title-font-size);
-  font-weight: var(--tweet-community-note-title-font-weight);
-  line-height: var(--tweet-community-note-title-line-height);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+}
+.header:hover {
+  text-decoration-thickness: 1px;
+  text-decoration-line: underline;
 }
 .bordered > .header {
   background-color: var(--tweet-community-note-bg-color);
-}
-.header:hover > .title {
-  text-decoration-thickness: 1px;
-  text-decoration-line: underline;
 }
 .icon,
 .arrow {
@@ -44,8 +42,8 @@
 }
 .body {
   padding: 0.75rem;
-  font-size: var(--tweet-community-note-body-font-size);
-  line-height: var(--tweet-community-note-body-line-height);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
   overflow-wrap: break-word;
   white-space: pre-wrap;
 }
@@ -55,6 +53,6 @@
 .footer {
   margin: 0.75rem 0;
   color: var(--tweet-font-color-secondary);
-  font-size: var(--tweet-community-note-footer-font-size);
-  line-height: var(--tweet-community-note-footer-line-height);
+  font-size: 0.8125rem;
+  line-height: 1rem;
 }

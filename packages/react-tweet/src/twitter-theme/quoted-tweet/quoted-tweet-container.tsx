@@ -10,7 +10,7 @@ export const QuotedTweetContainer = ({ tweet, children }: Props) => (
   <div
     className={s.root}
     onClick={(e) => {
-      // Let links open by themselves, e.g the ones in a Community Note
+      // Let links open their own URL
       if ((e.target as Element).closest('a')) return
       e.preventDefault()
       window.open(tweet.url, '_blank')
