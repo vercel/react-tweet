@@ -15,6 +15,7 @@ import {
   TweetInReplyTo,
   TweetBody,
   TweetMedia,
+  TweetCommunityNote,
   TweetInfo,
   TweetActions,
   QuotedTweet,
@@ -37,6 +38,9 @@ export const MyTweet = ({ tweet: t, components }: Props) => {
         <TweetMedia tweet={tweet} components={components} />
       ) : null}
       {tweet.quoted_tweet && <QuotedTweet tweet={tweet.quoted_tweet} />}
+      {tweet.birdwatch_pivot && (
+        <TweetCommunityNote note={tweet.birdwatch_pivot} />
+      )}
       <TweetInfo tweet={tweet} />
       <TweetActions tweet={tweet} />
       {/* We're not including the `TweetReplies` component that adds the reply button */}

@@ -1,3 +1,4 @@
+import type { BirdwatchPivot } from './birdwatch.js'
 import type { TweetEditControl } from './edit.js'
 import type { Indices, TweetEntities } from './entities.js'
 import type { MediaDetails } from './media.js'
@@ -50,6 +51,10 @@ export interface TweetBase {
   note_tweet?: {
     id: string
   }
+  /**
+   * The Community Note shown on the tweet, if it has one.
+   */
+  birdwatch_pivot?: BirdwatchPivot
 }
 
 /**
